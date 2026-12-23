@@ -1,265 +1,326 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>GAB · Manual del motor 3D</title>
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>GAB | Manual Interactivo 3D</title>
 
 <style>
 
-* {
-  box-sizing: border-box;
+*{
+  box-sizing:border-box;
 }
 
-body {
-  margin: 0;
-  font: 16px/1.45 Arial, sans-serif;
-  background: #11161b;
-  color: #fafbfc;
-  --gold: #ffca37;
-  color-scheme: dark;
+body{
+  margin:0;
+  background:#11161b;
+  color:#fafbfc;
+  font-family:Arial,sans-serif;
+  --gold:#ffca37;
+  color-scheme:dark;
 }
 
-header, main, .row, nav {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+header{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  padding:16px 4%;
+  background:#11161b;
+  border-bottom:1px solid #37414b;
 }
 
-header {
-  padding: 16px 4%;
-  border-bottom: 1px solid #37414b;
-  gap: 20px;
+strong{
+  font-size:32px;
+  font-weight:1000;
+  font-style:italic;
+  letter-spacing:-2px;
+  color:var(--gold);
 }
 
-strong {
-  font: italic 1000 30px Arial;
-  letter-spacing: -2px;
-  color: var(--gold);
+header span{
+  font-size:12px;
+  letter-spacing:2px;
+  font-weight:bold;
+  color:#bcc9d4;
 }
 
-small, header span {
-  font: bold 11px monospace;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  color: #bcc9d4;
+#status{
+  margin-left:auto;
+  color:var(--gold);
+  font-size:13px;
 }
 
-#status {
-  margin-left: auto;
-  color: var(--gold);
-  font-size: 13px;
+main{
+  display:flex;
+  align-items:stretch;
 }
 
-main {
-  align-items: stretch;
-  gap: 0;
-}
-
-article {
-  flex: 1;
-  min-width: 0;
-  background: radial-gradient(
+article{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  background:radial-gradient(
     ellipse at 50% 42%,
     #424e59,
     #1b252e 64%,
     #131b22
   );
-  display: flex;
-  flex-direction: column;
 }
 
-#stage {
-  position: relative;
-  flex: 1;
-  min-height: 430px;
-  overflow: hidden;
+#stage{
+  position:relative;
+  flex:1;
+  min-height:430px;
+  overflow:hidden;
 }
 
-canvas {
-  position: absolute;
-  inset: 0;
-  touch-action: none;
-  display: block;
+canvas{
+  position:absolute;
+  inset:0;
+  display:block;
+  touch-action:none;
+  cursor:grab;
 }
 
-aside {
-  width: 350px;
-  padding: 28px;
-  background: #171e25;
-  border-left: 1px solid #34404c;
-  min-height: calc(100svh - 68px);
+canvas:active{
+  cursor:grabbing;
 }
 
-h1 {
-  font-size: 26px;
-  margin: 7px 0;
+aside{
+  width:350px;
+  padding:28px;
+  background:#171e25;
+  border-left:1px solid #34404c;
+  min-height:calc(100svh - 70px);
 }
 
-p {
-  color: #bcc8d3;
-  font-size: 14px;
-  margin: 6px 0 18px;
+small{
+  color:#ffca37;
+  font-size:11px;
+  font-weight:bold;
+  text-transform:uppercase;
+  letter-spacing:1.8px;
 }
 
-nav {
-  justify-content: center;
-  flex-wrap: wrap;
-  padding: 12px 6px 24px;
+h1{
+  font-size:26px;
+  margin:10px 0;
+  line-height:1.2;
 }
 
-button, select, input, .file {
-  background: #27323e;
-  border: 1px solid #44505c;
-  border-radius: 9px;
-  color: white;
-  padding: 11px;
-  min-height: 42px;
-  font: bold 14px Arial;
-  cursor: pointer;
+p{
+  color:#bcc8d3;
+  font-size:14px;
+  line-height:1.6;
+  margin:8px 0 18px;
 }
 
-button:hover, .file:hover {
-  border-color: var(--gold);
+nav{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:14px 8px 24px;
 }
 
-button.active, #save, .file {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: #171717;
+button,select,input,.file{
+  background:#27323e;
+  border:1px solid #44505c;
+  border-radius:9px;
+  color:white;
+  padding:12px;
+  min-height:42px;
+  font:bold 14px Arial;
+  cursor:pointer;
+  transition:background .2s,border-color .2s;
 }
 
-select, #save {
-  width: 100%;
+button:hover,.file:hover{
+  border-color:var(--gold);
 }
 
-label {
-  display: block;
-  font-size: 14px;
-  margin: 14px 0 6px;
+button:active{
+  transform:scale(.98);
 }
 
-#edit {
-  border-top: 1px solid #394552;
-  margin-top: 22px;
-  padding-top: 18px;
+button.active,#save,.file{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:#171717;
 }
 
-input[type=color] {
-  padding: 2px;
-  width: 58px;
+select,#save{
+  width:100%;
 }
 
-input[type=text] {
-  width: 110px;
-  font: 16px monospace;
-  text-transform: uppercase;
+label{
+  display:block;
+  font-size:14px;
+  margin:14px 0 6px;
 }
 
-#palette {
-  display: flex;
-  gap: 8px;
-  margin: 14px 0;
+#edit{
+  border-top:1px solid #394552;
+  margin-top:22px;
+  padding-top:18px;
 }
 
-#palette button {
-  min-height: 32px;
-  width: 32px;
-  border-radius: 50%;
-  border: 2px solid #647180;
+.row{
+  display:flex;
+  align-items:center;
+  gap:10px;
 }
 
-#palette button:hover {
-  border-color: white;
+input[type=color]{
+  padding:2px;
+  width:58px;
 }
 
-#save {
-  margin: 20px 0 10px;
+input[type=text]{
+  width:120px;
+  font:16px monospace;
+  text-transform:uppercase;
 }
 
-#reset {
-  margin-top: 12px;
-  width: 100%;
-  background: transparent;
+#palette{
+  display:flex;
+  gap:8px;
+  margin:14px 0;
 }
 
-#pick {
-  position: absolute;
-  inset: 40% 0 auto;
-  text-align: center;
-  z-index: 2;
+#palette button{
+  min-height:32px;
+  width:32px;
+  border-radius:50%;
+  border:2px solid #647180;
 }
 
-.file {
-  display: inline-block;
+#palette button:hover{
+  border-color:white;
 }
 
-[hidden] {
-  display: none !important;
+#save{
+  margin:20px 0 10px;
 }
 
-#hint {
-  text-align: center;
-  font-size: 13px;
-  color: #c0cbd4;
-  margin: 0;
+#reset{
+  margin-top:12px;
+  width:100%;
+  background:transparent;
 }
 
-@media(min-width:761px) {
+#pick{
+  position:absolute;
+  inset:40% 0 auto;
+  text-align:center;
+  z-index:2;
+}
 
-  article {
-    position: sticky;
-    top: 0;
-    align-self: flex-start;
-    height: max(550px, calc(100svh - 68px));
+.file{
+  display:inline-block;
+}
+
+[hidden]{
+  display:none!important;
+}
+
+#hint{
+  text-align:center;
+  font-size:13px;
+  color:#c0cbd4;
+  margin:0;
+}
+
+#actions{
+  display:flex;
+  gap:6px;
+  margin-top:12px;
+}
+
+#solo{
+  flex:1;
+  color:#ffcf42;
+}
+
+#home{
+  border-color:#b8c6cd;
+}
+
+#number{
+  color:#ffd24c;
+}
+
+@media(min-width:761px){
+
+  article{
+    position:sticky;
+    top:0;
+    align-self:flex-start;
+    height:max(550px,calc(100svh - 70px));
   }
 
 }
 
-@media(max-width:760px) {
+@media(max-width:760px){
 
-  main {
-    display: block;
+  main{
+    display:block;
   }
 
-  aside {
-    width: auto;
-    min-height: 0;
-    padding: 18px;
+  aside{
+    width:auto;
+    min-height:0;
+    padding:16px;
+    border-left:none;
+    border-top:1px solid #34404c;
   }
 
-  header {
-    gap: 10px;
-    padding: 10px 14px;
+  header{
+    gap:10px;
+    padding:10px 14px;
   }
 
-  header span {
-    font-size: 10px;
+  header span{
+    font-size:10px;
   }
 
-  #stage {
-    height: 45svh;
-    min-height: 260px;
+  #stage{
+    height:40svh;
+    min-height:215px;
   }
 
-  nav {
-    gap: 5px;
-    padding: 10px 3px 15px;
+  nav{
+    gap:5px;
+    padding:10px 3px 12px;
   }
 
-  nav button {
-    font-size: 12px;
-    padding: 9px;
+  nav button{
+    font-size:12px;
+    padding:8px;
   }
 
-  h1 {
-    font-size: 22px;
+  h1{
+    font-size:22px;
   }
 
-  #status {
-    max-width: 44%;
-    text-align: right;
+  #status{
+    max-width:44%;
+    text-align:right;
+  }
+
+  #hint{
+    font-size:11px;
+  }
+
+  #info{
+    margin-bottom:10px;
   }
 
 }
@@ -268,9 +329,9 @@ input[type=text] {
 
 <script type="importmap">
 {
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  "imports":{
+    "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
   }
 }
 </script>
@@ -285,10 +346,10 @@ input[type=text] {
 
   <strong>GAB</strong>
 
-  <span>Manual 3D</span>
+  <span>MANUAL 3D</span>
 
   <div id="status" role="status">
-    Conectando con el visor…
+    Conectando con el visor...
   </div>
 
 </header>
@@ -314,14 +375,14 @@ input[type=text] {
 
       </label>
 
-      <p>El archivo se abre en tu dispositivo.</p>
+      <p>Selecciona el archivo del motor.</p>
 
     </div>
 
   </div>
 
   <p id="hint">
-    Arrastra para girar · Usa dos dedos o la rueda para acercar
+    Arrastra para girar · Toca una pieza para identificarla
   </p>
 
   <nav>
@@ -335,7 +396,7 @@ input[type=text] {
     </button>
 
     <button id="home">
-      Centrar
+      Vista general
     </button>
 
   </nav>
@@ -344,18 +405,24 @@ input[type=text] {
 
 <aside>
 
-  <small id="number">
-    Componentes
-  </small>
+  <div id="card" aria-live="polite">
 
-  <h1 id="title">Motor GAB</h1>
+    <small id="number">
+      COMPONENTES
+    </small>
 
-  <p id="info">
-    Toca una pieza para conocer su función
-    o elígela en la lista.
-  </p>
+    <h1 id="title">
+      Motor GAB
+    </h1>
 
-  <select id="list" aria-label="Seleccionar pieza">
+    <p id="info">
+      Selecciona una pieza del motor para conocer
+      su nombre y funcionamiento.
+    </p>
+
+  </div>
+
+  <select id="list" aria-label="Seleccionar componente">
 
     <option value="">
       Todas las piezas
@@ -363,9 +430,21 @@ input[type=text] {
 
   </select>
 
+  <div id="actions" hidden>
+
+    <button id="solo">
+      Ver solo esta pieza
+    </button>
+
+    <button id="focus">
+      Reenfocar
+    </button>
+
+  </div>
+
   <div id="edit" hidden>
 
-    <small>Editor de colores</small>
+    <small>EDITOR DE COLORES</small>
 
     <div id="fields" hidden>
 
@@ -375,10 +454,7 @@ input[type=text] {
 
       <div class="row">
 
-        <input
-          type="color"
-          id="paint"
-        >
+        <input type="color" id="paint">
 
         <input
           id="hex"
@@ -416,8 +492,8 @@ input[type=text] {
     </button>
 
     <p id="note">
-      Descarga el diseño y reemplaza index.html
-      en GitHub para compartir los cambios.
+      Descarga el diseño actualizado y reemplaza
+      index.html en GitHub para publicar los cambios.
     </p>
 
   </div>
@@ -448,954 +524,1553 @@ $('edit').hidden = !editing;
 
 try {
 
-  const [
-    T,
-    { OrbitControls },
-    { FBXLoader },
-    { RoomEnvironment }
-  ] = await Promise.all([
+const [
 
-    import('three'),
+  T,
 
-    import(
-      'three/addons/controls/OrbitControls.js'
-    ),
+  { OrbitControls },
 
-    import(
-      'three/addons/loaders/FBXLoader.js'
-    ),
+  { FBXLoader },
 
-    import(
-      'three/addons/environments/RoomEnvironment.js'
+  { RoomEnvironment }
+
+] = await Promise.all([
+
+  import('three'),
+
+  import('three/addons/controls/OrbitControls.js'),
+
+  import('three/addons/loaders/FBXLoader.js'),
+
+  import('three/addons/environments/RoomEnvironment.js')
+
+]);
+
+// ==========================================
+// INFORMACIÓN Y COLORES DE LOS COMPONENTES
+// ==========================================
+
+const catalog = {
+
+  Tapa_de_retractil: [
+
+    'Tapa del arrancador',
+
+    '#d50919',
+
+    2,
+
+    'Protege el mecanismo de arranque y permite el paso de aire para la refrigeración del motor.'
+
+  ],
+
+  Manija_de_retractil: [
+
+    'Manija de arranque',
+
+    '#191b1e',
+
+    0,
+
+    'Permite tirar de la cuerda para iniciar manualmente el giro del motor.'
+
+  ],
+
+  Tanque: [
+
+    'Tanque de combustible',
+
+    '#f3f1ea',
+
+    2,
+
+    'Almacena el combustible que alimenta al motor durante su funcionamiento.'
+
+  ],
+
+  Tapa_de_tanque: [
+
+    'Tapa del tanque',
+
+    '#c4c6c9',
+
+    3,
+
+    'Cierra la abertura del tanque de combustible y ayuda a evitar el ingreso de impurezas.'
+
+  ],
+
+  Caja_de_filtro: [
+
+    'Caja de filtro de aire',
+
+    '#171819',
+
+    1,
+
+    'Aloja y protege el filtro encargado de retener el polvo y las impurezas del aire de admisión.'
+
+  ],
+
+  Motor: [
+
+    'Bloque del motor',
+
+    '#a19e98',
+
+    3,
+
+    'Es la estructura principal que aloja y sostiene los componentes internos del motor.'
+
+  ],
+
+  Carburador: [
+
+    'Carburador',
+
+    '#b4b1ac',
+
+    3,
+
+    'Se encarga de mezclar el aire y el combustible para permitir la combustión dentro del motor.'
+
+  ],
+
+  Tubo_de_escape: [
+
+    'Tubo de escape',
+
+    '#232427',
+
+    1,
+
+    'Conduce hacia el exterior los gases generados durante el proceso de combustión.'
+
+  ],
+
+  Tapa_de_aceite: [
+
+    'Tapa de aceite',
+
+    '#202124',
+
+    1,
+
+    'Cierra el orificio de llenado del aceite lubricante y ayuda a protegerlo de contaminantes.'
+
+  ],
+
+  Pernos_de_carburador: [
+
+    'Pernos del carburador',
+
+    '#c8cbd0',
+
+    3,
+
+    'Permiten sujetar el carburador al conjunto de admisión del motor.'
+
+  ],
+
+  Pernos_de_retractil: [
+
+    'Pernos del arrancador',
+
+    '#c8cbd0',
+
+    3,
+
+    'Mantienen fija la cubierta del sistema de arranque al cuerpo del motor.'
+
+  ],
+
+  Pernos_tubo_de_escape: [
+
+    'Pernos del escape',
+
+    '#c8cbd0',
+
+    3,
+
+    'Permiten fijar el conjunto de escape al motor.'
+
+  ],
+
+  Pernos_Caja_de_filtro: [
+
+    'Pernos de la caja de filtro',
+
+    '#c8cbd0',
+
+    3,
+
+    'Mantienen sujeta la caja del filtro de aire al conjunto de admisión.'
+
+  ]
+
+};
+
+// ==========================================
+// CONFIGURACIÓN GENERAL
+// ==========================================
+
+const defaults = JSON.parse(
+  $('colors').textContent
+);
+
+const scene = new T.Scene();
+
+const camera = new T.PerspectiveCamera(
+  37,
+  1,
+  0.01,
+  100
+);
+
+const renderer = new T.WebGLRenderer({
+
+  antialias:true,
+
+  alpha:true
+
+});
+
+const stage = $('stage');
+
+const canvas = renderer.domElement;
+
+stage.append(canvas);
+
+renderer.setPixelRatio(
+  Math.min(2,devicePixelRatio)
+);
+
+renderer.toneMapping =
+  T.ACESFilmicToneMapping;
+
+renderer.toneMappingExposure = 1.05;
+
+// ==========================================
+// ILUMINACIÓN Y REFLEJOS
+// ==========================================
+
+const env = new RoomEnvironment();
+
+const pm = new T.PMREMGenerator(renderer);
+
+scene.environment = pm.fromScene(
+  env,
+  0.04
+).texture;
+
+scene.environmentIntensity = 0.82;
+
+env.dispose();
+
+pm.dispose();
+
+const key = new T.DirectionalLight(
+  0xfff7ee,
+  1.7
+);
+
+key.position.set(-4,6,4);
+
+scene.add(key);
+
+// ==========================================
+// CONTROLES 360 GRADOS
+// ==========================================
+
+const orbit = new OrbitControls(
+  camera,
+  canvas
+);
+
+orbit.enableDamping = true;
+
+orbit.enableZoom = true;
+
+orbit.enablePan = true;
+
+orbit.minDistance = 0.65;
+
+orbit.maxDistance = 32;
+
+let target = 0;
+
+let selected = null;
+
+let dirty = true;
+
+const parts = [];
+
+const ray = new T.Raycaster();
+
+const vec = () => new T.Vector3();
+
+orbit.addEventListener('change',()=>{
+
+  dirty = true;
+
+});
+
+// ==========================================
+// CONTORNO AMARILLO LUMINOSO
+// ==========================================
+
+const mask = new T.WebGLRenderTarget(1,1);
+
+const white = new T.MeshBasicMaterial({
+
+  color:0xffffff,
+
+  side:T.DoubleSide
+
+});
+
+const overlay = new T.Scene();
+
+const flat = new T.OrthographicCamera(
+  -1,1,1,-1,0,2
+);
+
+const params = {
+
+  image:{
+    value:mask.texture
+  },
+
+  stepPx:{
+    value:new T.Vector2()
+  }
+
+};
+
+const glow = new T.ShaderMaterial({
+
+  transparent:true,
+
+  depthWrite:false,
+
+  depthTest:false,
+
+  uniforms:params,
+
+  vertexShader:`
+
+    varying vec2 v;
+
+    void main(){
+
+      v=uv;
+
+      gl_Position=vec4(position.xy,0.,1.);
+
+    }
+
+  `,
+
+  fragmentShader:`
+
+    uniform sampler2D image;
+
+    uniform vec2 stepPx;
+
+    varying vec2 v;
+
+    void main(){
+
+      float center=texture2D(image,v).r;
+
+      float nearEdge=0.;
+
+      float halo=0.;
+
+      for(int i=0;i<12;i++){
+
+        float a=float(i)*0.523599;
+
+        vec2 d=vec2(cos(a),sin(a))*stepPx;
+
+        nearEdge=max(
+          nearEdge,
+          texture2D(image,v+d*2.2).r
+        );
+
+        halo+=texture2D(image,v+d*5.).r;
+
+      }
+
+      float alpha=(1.-center)*
+        max(nearEdge,halo*.052);
+
+      gl_FragColor=vec4(
+        1.,
+        .82,
+        .08,
+        alpha
+      );
+
+    }
+
+  `
+
+});
+
+overlay.add(
+
+  new T.Mesh(
+
+    new T.PlaneGeometry(2,2),
+
+    glow
+
+  )
+
+);
+
+function draw(){
+
+  renderer.render(scene,camera);
+
+  if(!selected || editing || alone)return;
+
+  const previous = camera.layers.mask;
+
+  camera.layers.set(1);
+
+  scene.overrideMaterial = white;
+
+  renderer.setRenderTarget(mask);
+
+  renderer.render(scene,camera);
+
+  renderer.setRenderTarget(null);
+
+  scene.overrideMaterial = null;
+
+  camera.layers.mask = previous;
+
+  renderer.autoClear = false;
+
+  renderer.render(overlay,flat);
+
+  renderer.autoClear = true;
+
+}
+
+// ==========================================
+// ÁNGULOS AUTOMÁTICOS DE CADA COMPONENTE
+// ==========================================
+
+const angles = {
+
+  Manija_de_retractil:[
+    -1,0.15,-0.42
+  ],
+
+  Carburador:[
+    -1,-0.23,-0.5
+  ],
+
+  Pernos_de_carburador:[
+    -0.5,-0.25,-1
+  ],
+
+  Caja_de_filtro:[
+    -0.7,0.25,-1
+  ],
+
+  Motor:[
+    -1,0.35,0.45
+  ],
+
+  Pernos_de_retractil:[
+    -1,0.1,0.16
+  ],
+
+  Tapa_de_aceite:[
+    0.85,-0.4,0.35
+  ],
+
+  Pernos_tubo_de_escape:[
+    1,0.08,-0.7
+  ],
+
+  Tubo_de_escape:[
+    0.85,0.3,-1
+  ],
+
+  Pernos_Caja_de_filtro:[
+    -1,-0.16,-0.75
+  ],
+
+  Tapa_de_retractil:[
+    -1,0.12,0.2
+  ],
+
+  Tanque:[
+    -0.35,0.48,1
+  ],
+
+  Tapa_de_tanque:[
+    -0.25,1,0.35
+  ]
+
+};
+
+let alone = false;
+
+let motion = null;
+
+const reduced = matchMedia(
+  '(prefers-reduced-motion: reduce)'
+);
+
+// ==========================================
+// ZOOM Y ROTACIÓN AUTOMÁTICA
+// ==========================================
+
+function frame(animate=true){
+
+  const p = selected;
+
+  const inspect = p && !editing;
+
+  const aim = vec();
+
+  const dir = vec()
+    .set(-1,0.14,0.14)
+    .normalize();
+
+  const fit = Math.min(1,camera.aspect);
+
+  let distance = (
+    6.1 + target*3.5
+  ) / fit;
+
+  const poses = parts.map(q=>{
+
+    const pos = (
+      target ? q.end : q.start
+    ).clone();
+
+    if(inspect && p===q){
+
+      dir.set(
+
+        ...(angles[p.id] || [-1,0.25,0.35])
+
+      ).normalize();
+
+      let separation = 0.82;
+
+      if(alone){
+
+        separation = 0;
+
+      }else if(target){
+
+        separation = 0.35;
+
+      }else if(p.id==='Motor'){
+
+        separation = 0.22;
+
+      }
+
+      const offset = dir.clone()
+        .multiplyScalar(separation);
+
+      const world = p.mesh.parent
+        .localToWorld(pos.clone())
+        .add(offset);
+
+      pos.copy(
+
+        p.mesh.parent.worldToLocal(world)
+
+      );
+
+      aim.copy(p.center).add(
+
+        p.mesh.parent
+          .localToWorld(pos.clone())
+          .sub(p.origin)
+
+      );
+
+      const size = p.size;
+
+      distance = Math.min(
+
+        5.95,
+
+        Math.max(
+
+          1.25,
+
+          Math.max(
+            size.x,
+            size.y,
+            size.z
+          )*2.85
+
+        )
+
+      ) / fit;
+
+      if(alone){
+
+        distance *= 0.91;
+
+      }
+
+    }
+
+    return {
+
+      q,
+
+      from:q.mesh.position.clone(),
+
+      to:pos
+
+    };
+
+  });
+
+  const start = new T.Spherical()
+    .setFromVector3(
+
+      camera.position.clone()
+        .sub(orbit.target)
+
+    );
+
+  const end = new T.Spherical()
+    .setFromVector3(
+
+      dir.multiplyScalar(distance)
+
+    );
+
+  const turn = end.theta-start.theta;
+
+  end.theta = start.theta + Math.atan2(
+
+    Math.sin(turn),
+
+    Math.cos(turn)
+
+  );
+
+  motion = {
+
+    start,
+
+    end,
+
+    poses,
+
+    aim,
+
+    from:orbit.target.clone(),
+
+    time:performance.now(),
+
+    duration:animate && !reduced.matches
+      ? 850
+      : 0,
+
+    manual:false
+
+  };
+
+  dirty = true;
+
+}
+
+// ==========================================
+// ANIMACIONES SUAVES
+// ==========================================
+
+function advance(now){
+
+  const m = motion;
+
+  if(!m)return;
+
+  const f = m.duration
+
+    ? T.MathUtils.clamp(
+
+      (now-m.time)/m.duration,
+
+      0,
+
+      1
+
     )
 
-  ]);
+    : 1;
 
-  // =====================================
-  // COLORES Y DESCRIPCIONES DEL MOTOR GAB
-  // =====================================
+  const u = f*f*(3-2*f);
 
-  const catalog = {
+  for(const {q,from,to} of m.poses){
 
-    Tapa_de_retractil: [
-      'Tapa del arrancador',
-      '#d50919',
-      2,
-      'Protege el mecanismo de arranque y permite el paso de aire.'
-    ],
-
-    Manija_de_retractil: [
-      'Manija de arranque',
-      '#191b1e',
-      0,
-      'Permite tirar de la cuerda para iniciar el giro del motor.'
-    ],
-
-    Tanque: [
-      'Tanque de combustible',
-      '#f3f1ea',
-      2,
-      'Almacena el combustible que alimenta al motor.'
-    ],
-
-    Tapa_de_tanque: [
-      'Tapa del tanque',
-      '#c4c6c9',
-      3,
-      'Cierra la boca de llenado del tanque.'
-    ],
-
-    Caja_de_filtro: [
-      'Caja de filtro',
-      '#171819',
-      1,
-      'Aloja el filtro que retiene el polvo del aire de admisión.'
-    ],
-
-    Motor: [
-      'Bloque del motor',
-      '#a19e98',
-      3,
-      'Aloja y sostiene los componentes internos del motor.'
-    ],
-
-    Carburador: [
-      'Carburador',
-      '#b4b1ac',
-      3,
-      'Mezcla aire y combustible para la combustión.'
-    ],
-
-    Tubo_de_escape: [
-      'Tubo de escape',
-      '#232427',
-      1,
-      'Conduce los gases de combustión al exterior.'
-    ],
-
-    Tapa_de_aceite: [
-      'Tapa de aceite',
-      '#202124',
-      1,
-      'Cierra el orificio de llenado de aceite.'
-    ],
-
-    Pernos_de_carburador: [
-      'Pernos del carburador',
-      '#c8cbd0',
-      3,
-      'Fijan el carburador al conjunto de admisión.'
-    ],
-
-    Pernos_de_retractil: [
-      'Pernos del arrancador',
-      '#c8cbd0',
-      3,
-      'Sujetan la cubierta del arrancador al motor.'
-    ],
-
-    Pernos_tubo_de_escape: [
-      'Pernos del escape',
-      '#c8cbd0',
-      3,
-      'Fijan el conjunto de escape.'
-    ],
-
-    Pernos_Caja_de_filtro: [
-      'Pernos de la caja de filtro',
-      '#c8cbd0',
-      3,
-      'Sujetan la caja del filtro de aire.'
-    ]
-
-  };
-
-  // =====================================
-  // ESCENA Y CÁMARA
-  // =====================================
-
-  const defaults = JSON.parse(
-    $('colors').textContent
-  );
-
-  const scene = new T.Scene();
-
-  const camera = new T.PerspectiveCamera(
-    37,
-    1,
-    0.01,
-    100
-  );
-
-  const renderer = new T.WebGLRenderer({
-    antialias: true,
-    alpha: true
-  });
-
-  const stage = $('stage');
-
-  const canvas = renderer.domElement;
-
-  stage.append(canvas);
-
-  renderer.setPixelRatio(
-    Math.min(2, devicePixelRatio)
-  );
-
-  renderer.toneMapping =
-    T.ACESFilmicToneMapping;
-
-  renderer.toneMappingExposure = 1.05;
-
-  // =====================================
-  // ILUMINACIÓN Y REFLEJOS
-  // =====================================
-
-  const env = new RoomEnvironment();
-
-  const pm = new T.PMREMGenerator(renderer);
-
-  scene.environment = pm.fromScene(
-    env,
-    0.04
-  ).texture;
-
-  scene.environmentIntensity = 0.82;
-
-  env.dispose();
-
-  pm.dispose();
-
-  const key = new T.DirectionalLight(
-    0xfff7ee,
-    1.7
-  );
-
-  key.position.set(-4, 6, 4);
-
-  scene.add(key);
-
-  // =====================================
-  // CONTROLES DE ROTACIÓN Y ZOOM
-  // =====================================
-
-  const orbit = new OrbitControls(
-    camera,
-    canvas
-  );
-
-  orbit.enableDamping = true;
-
-  orbit.minDistance = 0.65;
-
-  orbit.maxDistance = 32;
-
-  let amount = 0;
-
-  let target = 0;
-
-  let selected = null;
-
-  let dirty = true;
-
-  const parts = [];
-
-  const ray = new T.Raycaster();
-
-  const vec = () => new T.Vector3();
-
-  orbit.addEventListener('change', () => {
-    dirty = true;
-  });
-
-  function home() {
-
-    orbit.target.set(0, 0, 0);
-
-    camera.position.set(
-      -1,
-      0.14,
-      0.14
-    ).normalize().multiplyScalar(
-      (6.1 + target * 3.5) /
-      Math.min(1, camera.aspect)
+    q.mesh.position.lerpVectors(
+      from,
+      to,
+      u
     );
-
-    orbit.update();
-
-    dirty = true;
 
   }
 
-  new ResizeObserver(() => {
+  if(!m.manual){
 
-    const w = stage.clientWidth;
-
-    const h = stage.clientHeight;
-
-    renderer.setSize(w, h);
-
-    camera.aspect = w / h;
-
-    camera.updateProjectionMatrix();
-
-    home();
-
-  }).observe(stage);
-
-  $('home').onclick = home;
-
-  // =====================================
-  // VISTA EXPLOSIONADA
-  // =====================================
-
-  function mode(n) {
-
-    target = n;
-
-    $('join').classList.toggle(
-      'active',
-      !n
+    orbit.target.lerpVectors(
+      m.from,
+      m.aim,
+      u
     );
 
-    $('split').classList.toggle(
-      'active',
-      !!n
+    const mix = k=>T.MathUtils.lerp(
+      m.start[k],
+      m.end[k],
+      u
     );
 
-    home();
+    camera.position
+      .setFromSphericalCoords(
+
+        mix('radius'),
+
+        mix('phi'),
+
+        mix('theta')
+
+      )
+      .add(orbit.target);
+
+    camera.lookAt(orbit.target);
 
   }
 
-  $('join').onclick = () => mode(0);
+  if(f===1){
 
-  $('split').onclick = () => mode(1);
+    motion = null;
 
-  // =====================================
-  // MATERIALES Y ACABADOS
-  // =====================================
+  }
 
-  function paint(p) {
+  dirty = true;
 
-    const [roughness, metalness] = [
+}
 
-      [0.85, 0.02],
-      [0.42, 0.08],
-      [0.22, 0.09],
-      [0.35, 0.81]
+orbit.addEventListener('start',()=>{
 
-    ][p.finish];
+  if(motion){
 
-    p.mesh.material.setValues({
+    motion.manual = true;
 
-      color: p.color,
+  }
 
-      roughness,
+});
 
-      metalness
+// ==========================================
+// ADAPTACIÓN A PANTALLAS Y CELULARES
+// ==========================================
+
+new ResizeObserver(()=>{
+
+  const w = stage.clientWidth;
+
+  const h = stage.clientHeight;
+
+  if(!w || !h)return;
+
+  renderer.setSize(w,h);
+
+  camera.aspect = w/h;
+
+  camera.updateProjectionMatrix();
+
+  mask.setSize(w,h);
+
+  params.stepPx.value.set(
+    1/w,
+    1/h
+  );
+
+  frame(false);
+
+}).observe(stage);
+
+// ==========================================
+// BOTONES PRINCIPALES
+// ==========================================
+
+function mode(n){
+
+  target = n;
+
+  $('join').classList.toggle(
+    'active',
+    !n
+  );
+
+  $('split').classList.toggle(
+    'active',
+    !!n
+  );
+
+  if(editing){
+
+    frame();
+
+  }else{
+
+    select(null);
+
+  }
+
+}
+
+$('home').onclick = ()=>mode(0);
+
+$('join').onclick = ()=>mode(0);
+
+$('split').onclick = ()=>mode(1);
+
+$('solo').onclick = ()=>{
+
+  if(selected){
+
+    select(selected,!alone);
+
+  }
+
+};
+
+$('focus').onclick = ()=>{
+
+  frame();
+
+};
+
+// ==========================================
+// MATERIALES DEL MOTOR
+// ==========================================
+
+function paint(p){
+
+  const [roughness,metalness] = [
+
+    [0.85,0.02],
+
+    [0.42,0.08],
+
+    [0.22,0.09],
+
+    [0.35,0.81]
+
+  ][p.finish];
+
+  p.mesh.material.setValues({
+
+    color:p.color,
+
+    roughness,
+
+    metalness
+
+  });
+
+  dirty = true;
+
+}
+
+// ==========================================
+// CARGA DEL ARCHIVO MOTOR_GAB.FBX
+// ==========================================
+
+function load(model){
+
+  const root = new T.Group();
+
+  root.add(model);
+
+  scene.add(root);
+
+  const box = new T.Box3()
+    .setFromObject(root);
+
+  const scale = 2.85 / Math.max(
+
+    ...box.getSize(vec()).toArray()
+
+  );
+
+  root.scale.setScalar(scale);
+
+  root.position.copy(
+
+    box.getCenter(vec())
+
+  ).multiplyScalar(-scale);
+
+  scene.updateMatrixWorld(true);
+
+  model.traverse(mesh=>{
+
+    if(!mesh.isMesh)return;
+
+    const id = mesh.name;
+
+    const [
+
+      label,
+
+      color,
+
+      finish,
+
+      info
+
+    ] = catalog[id] || [
+
+      id.replaceAll('_',' '),
+
+      '#aaaeb2',
+
+      1,
+
+      'Componente del motor GAB.'
+
+    ];
+
+    const [c,f] = defaults[id] || [
+
+      color,
+
+      finish
+
+    ];
+
+    mesh.material = new T.MeshStandardMaterial({
+
+      side:T.DoubleSide
 
     });
 
-    dirty = true;
+    mesh.geometry.computeBoundingBox();
 
-  }
+    const dir = mesh.geometry.boundingBox
+      .getCenter(vec())
+      .applyMatrix4(mesh.matrixWorld)
+      .normalize();
 
-  // =====================================
-  // CARGAR EL MOTOR FBX
-  // =====================================
+    if(id==='Motor'){
 
-  function load(model) {
+      dir.set(0,0,0);
 
-    const root = new T.Group();
+    }
 
-    root.add(model);
+    if(id==='Tapa_de_tanque'){
 
-    scene.add(root);
+      dir.multiplyScalar(1.55);
 
-    const box = new T.Box3()
-      .setFromObject(root);
+    }
 
-    const scale = 2.85 / Math.max(
-      ...box.getSize(vec()).toArray()
+    const end = mesh.parent.worldToLocal(
+
+      mesh.getWorldPosition(vec())
+        .add(dir.multiplyScalar(1.05))
+
     );
 
-    root.scale.setScalar(scale);
+    const p = {
 
-    root.position.copy(
-      box.getCenter(vec())
-    ).multiplyScalar(-scale);
+      id,
 
-    scene.updateMatrixWorld(true);
+      label,
 
-    model.traverse(mesh => {
+      info,
 
-      if (!mesh.isMesh) return;
+      mesh,
 
-      const id = mesh.name;
+      start:mesh.position.clone(),
 
-      const [
-        label,
-        color,
-        finish,
-        info
-      ] = catalog[id] || [
+      end,
 
-        id.replaceAll('_', ' '),
+      color:c,
 
-        '#aaaeb2',
+      finish:f,
 
-        1,
+      base:[color,finish]
 
-        'Componente del motor GAB.'
+    };
 
-      ];
+    p.center = mesh.geometry.boundingBox
+      .getCenter(vec())
+      .applyMatrix4(mesh.matrixWorld);
 
-      const [c, f] =
-        defaults[id] || [color, finish];
+    p.origin = mesh.getWorldPosition(vec());
 
-      mesh.material =
-        new T.MeshStandardMaterial({
+    p.size = new T.Box3()
+      .setFromObject(mesh)
+      .getSize(vec());
 
-          side: T.DoubleSide
+    paint(p);
 
-        });
+    parts.push(p);
 
-      mesh.geometry.computeBoundingBox();
+    $('list').add(
 
-      const dir = mesh.geometry.boundingBox
-        .getCenter(vec())
-        .applyMatrix4(mesh.matrixWorld)
-        .normalize();
-
-      if (id === 'Motor') {
-
-        dir.set(0, 0, 0);
-
-      }
-
-      if (id === 'Tapa_de_tanque') {
-
-        dir.multiplyScalar(1.55);
-
-      }
-
-      const end = mesh.parent.worldToLocal(
-
-        mesh.getWorldPosition(vec())
-          .add(dir.multiplyScalar(1.05))
-
-      );
-
-      const p = {
-
-        id,
+      new Option(
 
         label,
 
-        info,
+        String(parts.length-1)
 
-        mesh,
-
-        start: mesh.position.clone(),
-
-        end,
-
-        color: c,
-
-        finish: f,
-
-        base: [color, finish]
-
-      };
-
-      paint(p);
-
-      parts.push(p);
-
-      $('list').add(
-
-        new Option(
-          label,
-          String(parts.length - 1)
-        )
-
-      );
-
-    });
-
-    if (!parts.length) {
-
-      throw Error('Sin piezas');
-
-    }
-
-    $('pick').hidden = true;
-
-    report(parts.length + ' piezas');
-
-    $('save').disabled = false;
-
-    home();
-
-    if (editing) {
-
-      select(
-
-        parts.find(
-          p => p.id === 'Tapa_de_retractil'
-        ) || parts[0]
-
-      );
-
-    }
-
-  }
-
-  function failed(e) {
-
-    console.error(e);
-
-    report(
-      'No se pudo abrir Motor_GAB.fbx'
-    );
-
-    $('pick').hidden = false;
-
-  }
-
-  const loader = new FBXLoader();
-
-  $('file').onchange = async e => {
-
-    const file = e.target.files[0];
-
-    if (!file) return;
-
-    try {
-
-      report('Leyendo motor…');
-
-      load(
-
-        loader.parse(
-          await file.arrayBuffer(),
-          ''
-        )
-
-      );
-
-    } catch (err) {
-
-      failed(err);
-
-    }
-
-  };
-
-  if (local) {
-
-    $('pick').hidden = false;
-
-    report('Elige el archivo FBX');
-
-  } else {
-
-    report('Cargando motor…');
-
-    loader.load(
-
-      './Motor_GAB.fbx',
-
-      load,
-
-      e => {
-
-        if (e.total) {
-
-          report(
-
-            'Cargando ' +
-
-            Math.round(
-              e.loaded / e.total * 100
-            ) +
-
-            ' %'
-
-          );
-
-        }
-
-      },
-
-      failed
-
-    );
-
-  }
-
-  // =====================================
-  // SELECCIÓN DE COMPONENTES
-  // =====================================
-
-  function sync() {
-
-    $('paint').value = selected.color;
-
-    $('hex').value = selected.color;
-
-    $('finish').selectedIndex =
-      selected.finish;
-
-  }
-
-  function select(p) {
-
-    if (selected) {
-
-      selected.mesh.material.emissive
-        .setHex(0);
-
-    }
-
-    selected = p;
-
-    if (p && !editing) {
-
-      p.mesh.material.emissive
-        .setHex(0x593400);
-
-    }
-
-    $('number').textContent = p
-
-      ? 'Pieza ' +
-
-        String(
-          parts.indexOf(p) + 1
-        ).padStart(2, '0') +
-
-        ' / ' +
-
-        parts.length
-
-      : 'Componentes';
-
-    $('title').textContent =
-      p?.label || 'Motor GAB';
-
-    $('info').textContent =
-      p?.info ||
-      'Toca una pieza o elígela en la lista.';
-
-    $('list').value = p
-
-      ? String(parts.indexOf(p))
-
-      : '';
-
-    $('fields').hidden = !p;
-
-    if (p) sync();
-
-    dirty = true;
-
-  }
-
-  $('list').onchange = e => {
-
-    select(parts[e.target.value]);
-
-  };
-
-  let down;
-
-  canvas.onpointerdown = e => {
-
-    down = e.isPrimary
-
-      ? [e.clientX, e.clientY]
-
-      : null;
-
-  };
-
-  canvas.onpointercancel = () => {
-
-    down = null;
-
-  };
-
-  canvas.onpointerup = e => {
-
-    if (
-
-      !down ||
-
-      Math.hypot(
-
-        e.clientX - down[0],
-
-        e.clientY - down[1]
-
-      ) > 6
-
-    ) return;
-
-    down = null;
-
-    const b = canvas.getBoundingClientRect();
-
-    ray.setFromCamera({
-
-      x: 2 * (e.clientX - b.left)
-        / b.width - 1,
-
-      y: 1 - 2 * (e.clientY - b.top)
-        / b.height
-
-    }, camera);
-
-    const hit = ray.intersectObjects(
-
-      parts.map(p => p.mesh),
-
-      false
-
-    )[0];
-
-    select(
-
-      parts.find(
-        p => p.mesh === hit?.object
       )
 
     );
 
-  };
+  });
 
-  // =====================================
-  // EDITOR DE COLORES
-  // =====================================
+  if(!parts.length){
 
-  function change(c, f) {
-
-    if (!selected) return;
-
-    selected.color = c;
-
-    selected.finish = f;
-
-    paint(selected);
-
-    sync();
-
-    $('note').textContent =
-      'Cambios sin publicar. Descarga el HTML antes de cerrar esta página.';
+    throw Error('Sin piezas');
 
   }
 
-  $('paint').oninput = e => {
+  $('pick').hidden = true;
 
-    change(
+  report(parts.length+' piezas');
 
-      e.target.value,
+  $('save').disabled = false;
 
-      selected.finish
+  frame(false);
 
-    );
+  if(editing){
 
-  };
+    select(
 
-  $('hex').onchange = e => {
+      parts.find(
 
-    const c = e.target.value
-      .trim()
-      .replace(/^#/, '');
+        p=>p.id==='Tapa_de_retractil'
 
-    if (/^[a-f0-9]{6}$/i.test(c)) {
-
-      change(
-
-        '#' + c,
-
-        selected.finish
-
-      );
-
-    } else {
-
-      sync();
-
-    }
-
-  };
-
-  $('finish').onchange = e => {
-
-    change(
-
-      selected.color,
-
-      e.target.selectedIndex
+      ) || parts[0]
 
     );
-
-  };
-
-  $('reset').onclick = () => {
-
-    change(...selected.base);
-
-  };
-
-  // =====================================
-  // PALETA DE COLORES RÁPIDOS
-  // =====================================
-
-  const paletteColors = {
-
-    Rojo: '#d50919',
-
-    Negro: '#171819',
-
-    Blanco: '#f3f1ea',
-
-    Acero: '#b4b7bb',
-
-    Gris: '#535861',
-
-    Amarillo: '#ffca17'
-
-  };
-
-  for (
-
-    const [name, c] of
-
-    Object.entries(paletteColors)
-
-  ) {
-
-    const b = document.createElement(
-      'button'
-    );
-
-    b.title = name;
-
-    b.setAttribute('aria-label', name);
-
-    b.style.background = c;
-
-    b.onclick = () => {
-
-      change(c, selected.finish);
-
-    };
-
-    $('palette').append(b);
 
   }
 
-  // =====================================
-  // GUARDAR EL DISEÑO PERSONALIZADO
-  // =====================================
+}
 
-  $('save').onclick = () => {
+function failed(error){
 
-    const data = Object.fromEntries(
+  console.error(error);
 
-      parts.map(p => [
+  report('No se pudo cargar el motor.');
 
-        p.id,
+  $('pick').hidden = false;
 
-        [p.color, p.finish]
+}
 
-      ])
+const loader = new FBXLoader();
 
-    );
+$('file').onchange = async e=>{
 
-    const doc = new DOMParser()
-      .parseFromString(
+  const file = e.target.files[0];
 
-        source,
+  if(!file)return;
 
-        'text/html'
+  try{
 
-      );
+    report('Leyendo motor...');
 
-    doc.getElementById('colors')
-      .textContent = JSON.stringify(data)
-      .replaceAll('<', '\\u003c');
+    load(
 
-    const blob = new Blob(
+      loader.parse(
 
-      [
+        await file.arrayBuffer(),
 
-        '<!doctype html>\n',
+        ''
 
-        doc.documentElement.outerHTML
-
-      ],
-
-      {
-
-        type: 'text/html;charset=utf-8'
-
-      }
+      )
 
     );
 
-    const a = document.createElement('a');
+  }catch(error){
 
-    a.href = URL.createObjectURL(blob);
+    failed(error);
 
-    a.download = 'index.html';
+  }
 
-    a.click();
+};
 
-    setTimeout(() => {
+if(local){
 
-      URL.revokeObjectURL(a.href);
+  $('pick').hidden = false;
 
-    }, 30000);
+  report('Elige el archivo FBX');
 
-    $('note').textContent =
-      'Reemplaza index.html en GitHub con la copia descargada. Conserva Motor_GAB.fbx a su lado.';
+}else{
 
-  };
+  report('Cargando motor...');
 
-  // =====================================
-  // ANIMACIÓN DEL MOTOR
-  // =====================================
+  loader.load(
 
-  let last = performance.now();
+    './Motor_GAB.fbx',
 
-  renderer.setAnimationLoop(now => {
+    load,
 
-    const dt = Math.min(
+    e=>{
 
-      0.06,
+      if(e.total){
 
-      (now - last) / 1000
+        report(
 
-    );
+          'Cargando ' +
 
-    last = now;
+          Math.round(
+            e.loaded/e.total*100
+          ) +
 
-    if (amount !== target) {
-
-      amount += Math.sign(
-
-        target - amount
-
-      ) * Math.min(
-
-        dt * 1.3,
-
-        Math.abs(target - amount)
-
-      );
-
-      const t = amount * amount *
-        (3 - 2 * amount);
-
-      for (const p of parts) {
-
-        p.mesh.position.lerpVectors(
-
-          p.start,
-
-          p.end,
-
-          t
+          ' %'
 
         );
 
       }
 
-      dirty = true;
+    },
+
+    failed
+
+  );
+
+}
+
+// ==========================================
+// SELECCIÓN E IDENTIFICACIÓN DE PIEZAS
+// ==========================================
+
+function sync(){
+
+  $('paint').value = selected.color;
+
+  $('hex').value = selected.color;
+
+  $('finish').selectedIndex =
+    selected.finish;
+
+}
+
+function select(p,isolate=false){
+
+  selected = p || null;
+
+  alone = !!p && isolate;
+
+  for(const q of parts){
+
+    const mat = q.mesh.material;
+
+    q.mesh.visible = !alone || q===p;
+
+    q.mesh.layers.disable(1);
+
+    mat.color.set(q.color);
+
+    mat.emissive.setHex(0);
+
+    if(p && !editing && !alone){
+
+      if(q===p){
+
+        // Resaltado amarillo
+
+        q.mesh.layers.enable(1);
+
+        mat.emissive.setHex(0xffb800)
+          .multiplyScalar(0.54);
+
+      }else{
+
+        // Oscurecer las demás piezas
+
+        mat.color.multiplyScalar(0.22);
+
+      }
+
+      mat.envMapIntensity =
+        q===p ? 1 : 0.42;
+
+    }else{
+
+      mat.envMapIntensity = 1;
 
     }
 
-    orbit.update();
+  }
 
-    if (dirty) {
+  $('actions').hidden = !p || editing;
 
-      renderer.render(scene, camera);
+  $('solo').textContent = alone
 
-      dirty = false;
+    ? 'Mostrar el conjunto'
+
+    : 'Ver solo esta pieza';
+
+  frame();
+
+  $('number').textContent = p
+
+    ? 'PIEZA ' +
+
+      String(parts.indexOf(p)+1)
+        .padStart(2,'0') +
+
+      ' / ' +
+
+      parts.length
+
+    : 'COMPONENTES';
+
+  $('title').textContent =
+
+    p?.label || 'Motor GAB';
+
+  $('info').textContent =
+
+    p?.info ||
+
+    'Selecciona una pieza del motor para conocer su nombre y funcionamiento.';
+
+  $('list').value = p
+
+    ? String(parts.indexOf(p))
+
+    : '';
+
+  $('fields').hidden = !p;
+
+  if(p)sync();
+
+  dirty = true;
+
+}
+
+// ==========================================
+// SELECCIÓN DESDE LA LISTA
+// ==========================================
+
+$('list').onchange = e=>{
+
+  select(parts[e.target.value]);
+
+};
+
+// ==========================================
+// SELECCIÓN CON MOUSE O PANTALLA TÁCTIL
+// ==========================================
+
+let down;
+
+canvas.onpointerdown = e=>{
+
+  down = e.isPrimary
+
+    ? [e.clientX,e.clientY]
+
+    : null;
+
+};
+
+canvas.onpointercancel = ()=>{
+
+  down = null;
+
+};
+
+canvas.onpointerup = e=>{
+
+  if(
+
+    !down ||
+
+    Math.hypot(
+
+      e.clientX-down[0],
+
+      e.clientY-down[1]
+
+    )>6
+
+  )return;
+
+  down = null;
+
+  const b = canvas.getBoundingClientRect();
+
+  ray.setFromCamera({
+
+    x:2*(e.clientX-b.left)/b.width-1,
+
+    y:1-2*(e.clientY-b.top)/b.height
+
+  },camera);
+
+  const hit = ray.intersectObjects(
+
+    parts
+      .filter(p=>p.mesh.visible)
+      .map(p=>p.mesh),
+
+    false
+
+  )[0];
+
+  const p = parts.find(
+
+    p=>p.mesh===hit?.object
+
+  );
+
+  select(
+
+    p,
+
+    alone && p===selected
+
+  );
+
+};
+
+// ==========================================
+// EDITOR DE COLORES
+// ==========================================
+
+function change(c,f){
+
+  if(!selected)return;
+
+  selected.color = c;
+
+  selected.finish = f;
+
+  paint(selected);
+
+  sync();
+
+  $('note').textContent =
+
+    'Cambios sin publicar. Descarga el HTML antes de cerrar esta página.';
+
+}
+
+$('paint').oninput = e=>{
+
+  change(
+
+    e.target.value,
+
+    selected.finish
+
+  );
+
+};
+
+$('hex').onchange = e=>{
+
+  const c = e.target.value
+    .trim()
+    .replace(/^#/,'');
+
+  if(/^[a-f0-9]{6}$/i.test(c)){
+
+    change(
+
+      '#'+c,
+
+      selected.finish
+
+    );
+
+  }else{
+
+    sync();
+
+  }
+
+};
+
+$('finish').onchange = e=>{
+
+  change(
+
+    selected.color,
+
+    e.target.selectedIndex
+
+  );
+
+};
+
+$('reset').onclick = ()=>{
+
+  change(...selected.base);
+
+};
+
+// ==========================================
+// PALETA DE COLORES
+// ==========================================
+
+const paletteColors = {
+
+  Rojo:'#d50919',
+
+  Negro:'#171819',
+
+  Blanco:'#f3f1ea',
+
+  Acero:'#b4b7bb',
+
+  Gris:'#535861',
+
+  Amarillo:'#ffca17'
+
+};
+
+for(
+
+  const [name,c] of
+
+  Object.entries(paletteColors)
+
+){
+
+  const b = document.createElement(
+    'button'
+  );
+
+  b.title = name;
+
+  b.setAttribute('aria-label',name);
+
+  b.style.background = c;
+
+  b.onclick = ()=>{
+
+    change(c,selected.finish);
+
+  };
+
+  $('palette').append(b);
+
+}
+
+// ==========================================
+// GUARDAR COLORES PERSONALIZADOS
+// ==========================================
+
+$('save').onclick = ()=>{
+
+  const data = Object.fromEntries(
+
+    parts.map(p=>[
+
+      p.id,
+
+      [p.color,p.finish]
+
+    ])
+
+  );
+
+  const doc = new DOMParser()
+    .parseFromString(
+
+      source,
+
+      'text/html'
+
+    );
+
+  doc.getElementById('colors')
+    .textContent = JSON.stringify(data)
+    .replaceAll('<','\\u003c');
+
+  const blob = new Blob(
+
+    [
+
+      '<!doctype html>\n',
+
+      doc.documentElement.outerHTML
+
+    ],
+
+    {
+
+      type:'text/html;charset=utf-8'
 
     }
 
-  });
+  );
 
-} catch (err) {
+  const a = document.createElement('a');
 
-  console.error(err);
+  a.href = URL.createObjectURL(blob);
+
+  a.download = 'index.html';
+
+  a.click();
+
+  setTimeout(()=>{
+
+    URL.revokeObjectURL(a.href);
+
+  },30000);
+
+  $('note').textContent =
+
+    'Reemplaza index.html en GitHub con la copia descargada. Conserva Motor_GAB.fbx.';
+
+};
+
+// ==========================================
+// RENDERIZADO Y ANIMACIÓN FINAL
+// ==========================================
+
+renderer.setAnimationLoop(now=>{
+
+  advance(now);
+
+  orbit.update();
+
+  if(dirty){
+
+    draw();
+
+    dirty = false;
+
+  }
+
+});
+
+}catch(error){
+
+  console.error(error);
 
   report(
+
     'Revisa tu conexión y la compatibilidad con WebGL 2.'
+
   );
 
 }
@@ -1403,4 +2078,5 @@ try {
 </script>
 
 </body>
+
 </html>
